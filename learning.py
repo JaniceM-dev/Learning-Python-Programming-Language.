@@ -1981,5 +1981,70 @@ You can use the:
 .index
 To find the values, column names and row names or values respectively.
 
+#SORTING AND SUBSETTING
+8. df.sort_value("column name of the column whose values you will use to sort")
+eg:
+dataTable.sort_values("population") - This orders the values in ascensing order.
+
+9.dataTable.sort_values("population" , ascending=False) - this arranges the values in descending order.
+
+10.dataTable.sort_values(["population","Area"]) - This is the suntax when you are sorting using two columns. It sorts by the first column first and then the second one.
+Donot forget the square brackets for more than one column.
+
+11.dataTable.sort_values(["population","Area"], ascending = [True ,False]) -  You pass the square brackets in the ascending argument to specify which order each column is sorted in.
+
+#Subsetting Columns
+
+12. df["column name"] - For one column.
+
+13. df[["columnname1","columnname2"]] -  This is used when subsetting more than one column.
+The outer brackets is used for subsetting the dataFrame while the inner brackets is used to create a list of the columns we want to subset.
+columns_to_subset = ["columnname1","columnname2"]
+df[columns_to_subset]
+The above can also work.
+
+#Subsetting rows
+14. df["population"] > 50 - This creates a boolean, meaning a true or false for every row.
+
+15. df[df["population"] > 50] - You can then use that logica condition as the arument to subset the dataframe.
+This returns only the rows that returned a true value.
+You can still opt to store the condition in a variable and use the variable in subsetting instead.
+
+#Subsetting rows based on Text data.
+16. df[df["capital"] == "Nairobi"] - Here we use double equal marks.
+
+#Subsetting rows based on dates.
+17.df[df["date_of_birth"] < "2015-01-01"] - This only outputs the rows whose dates have met this condition. The date is in quotes and it is written in terms of year,month then day.
+
+#Using more than one condition to subset rows. 
+Here you seperate the conditions using logical connectives, eg & for and.
+filter_date = df["date_of_birth"] < "2015-01-01"
+filter_capital = df["capital"] == "Nairobi"
+18. df[filter_date & filter_capital] - Only rows that have met both conditions are output.
+
+in one line: Here you have to use brackets to seperate each condition.
+19. df[(df["capital"] == "Nairobi") & (df["capital"] == "Nairobi") ]
+
+#Filtering on multiple values of a categorical variable.
+#Finding whether the values are specific.
+20. is_in_colour = df["colour"].isin(["Black","Brown"])
+Using the isin method checks whether in the colour column, the values are either black or brown or whichever values you put in the list.
+df[is_in_colour]
+The isin() method is much easier to use than "or" when subsetting data based on a categorical variable (either this or this). 
+
+example:
+colors = ["brown", "black", "tan"]
+condition = dogs["color"].isin(colors)
+dogs[condition]
+
+homelessness[homelessness["state"].isin(canu)] - Ensure you use it as the argument when subsetting you dataframe otherwise it will return a boolean series.
+
+By combining .sort_values() with .head(), you can answer questions in the form, "What are the top cases where…?".
+Example:
+state_fam = homelessness [["state","family_members"]]
+print(state_fam.head())
+
+create a variable for the dataframe that has already been subsetted and then use .head to print out the first few rows.
+
 
 """
