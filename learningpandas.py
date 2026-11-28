@@ -94,3 +94,6 @@ print(s.value_counts().idxmax())
 print(dataTable["Population"].value_counts())
 print(dataTable["Population"].mode())
 print(dataTable["Population"].value_counts().idxmax())
+
+print(dataTable.describe())
+print(dataTable.to_numpy())

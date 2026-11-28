@@ -1836,3 +1836,150 @@ df.shape - shows the number of rows and the number of columns
 df describe() - gives the mean,the SD, etc for each column. It gives the info of each column.
 df.info() - gives the data types of each column.
 """
+#DATA MANIPULATION USING PANDAS
+"""
+ data aggregation: summarizing values from a column to produce a single meaningful result.
+ ein pd.read_csv("") - The file is put in quotes since it is text and not a variable.
+
+A series is a pandas object used to represent one column of values.
+
+Syntax for summing up values.
+df.sum()
+Example.
+
+revenue = orders_df["amount"]
+total_revenue = revenue.sum()
+or total_revenue = orders_df["amount"].sum()
+
+#To find the min, max or mean we use the same approach.
+largest_amount = orders_df["amount"].max()
+smallest_amount = orders_df["amount"].min()
+mean_amount = orders_df["amount"].mean()
+
+#To count the number of rows or values in a given column, we use .count()
+
+number = orders_df["amount"]
+total_number = number.count()
+or 
+total_number = orders_df["amount"].count()
+
+count()- counts the non-missing order_id values and stores them in a variable if assigned.
+When you use reqular count, it counts all the values even the repeated ones.
+
+# To count unique values(no repetition) in a given column we use the nunique() function.
+When you use unique count, it only counts values in a column once and ensures that they are not repeated.
+
+Example:
+ values = orders_df["users"]
+ uniqueUsersCount = values.nunique() 
+ or:
+ uniqueUsersCount = orders_df["users"].nunique()
+
+"""
+
+#Data Aggregation Fundamentals
+"""
+    A data summary provides insights that would otherwise be difficult to recognize by examining raw data.
+    Data aggregation is the data manipulation operation used to summarize data by applying operations to specific columns to produce single values.
+
+# Design Framework
+
+    To effectively design a data aggregation operation, answer two key questions:
+    1.Which column do we wish to summarize? Select the column containing values relevant to your question.
+    2.Which summary operation do we wish to apply? Choose the appropriate operation based on the insight you need.
+
+#Mean vs. Median
+
+    The mean is the sum of all values divided by the number of values.
+    The median is the middle value when data is sorted.
+    The median is not affected by outliers because it only considers the middle value(s), while the mean is influenced by outliers because it takes into account all values.
+    Choose median when you don't want outliers to affect your summary, and mean when there are no outliers or when you want to capture their effect.
+
+    For Example:
+    Consider three order amounts: 10, 20, and 30.
+
+    The mean is their total divided by three: 20.
+    The median is the middle value after sorting: 20.
+    Now suppose the largest order is 300 instead of 30. The mean rises to 110, but the median stays at 20. That unusually large value is an outlier.
+
+    Use the median when you want a typical value less influenced by extremes. Use the mean when you want every value, including extremes, to contribute.
+
+# Working with DataFrames
+    In Python, a table of data is called a DataFrame. We often create a new DataFrame by loading data into Python from CSV files.
+    orders_df = pd.read_csv('orders.csv')
+
+    To extract a column from a DataFrame, use the bracket [] operator. The column is returned as a Series.
+    amounts = orders_df['amount']
+
+#Summarizing Data in Python
+
+        To summarize data in Python, we apply our aggregation method on the extracted columns:
+        amounts= orders_df['amount']
+        total_revenue = amounts.sum()
+      
+        The key summary methods:
+        sum(): Calculates the total of all values
+        mean(): Calculates the average value
+        median(): Identifies the middle value when data is sorted.
+        min() and max(): Finds the minimum or maximum value
+        count(): Counts the number of rows or values
+        nunique(): Counts the number of unique values
+
+
+"""
+
+#DATA MAIPULATION USING PANDAS COURSE.
+
+"""
+wHEN YOU RECEIVE DATA, THE FIRST THING YOU NEED TO DO IS TO GET THE INFORMATION ABOUT THE DATA IN THE DATAFRAME.
+
+Some of the methods in pandas that are used for this.
+in pandas, we write methods with bravkets after but for attributes, we write without parenthesis.
+
+
+1.df.head() -  This displays the first five rows and their columns.
+2 df.info() - This produces the information about each column , the datatypes that each column holds and whether there are any null values.
+3.df.shape - This shows the number of rows and the number of columns. It is an attribute so we donot use brackets.
+Output Example:
+(7,6) - The first argument shows the number of rows, the second argument shows the number of columns.
+4. df.describe() - This computes the summary of statistics of numerical columns such as mean,mediun,etc.
+Example Output.
+print(dataTable.describe())
+
+ Population       Area  name_length
+count    5.000000   5.000000     5.000000 - This for the number of non null values in each column.
+mean    52.548000   9.440000     6.800000
+std     11.727441   5.798754     1.643168
+min     40.560000   3.590000     5.000000
+25%     44.390000   5.780000     6.000000 - lower Quatile
+50%     50.790000   7.900000     6.000000 - Mediun
+75%     56.540000  11.540000     8.000000 - Upper Quatile.
+max     70.460000  18.390000     9.000000 
+
+But you can use the statistics we will learn later to have more control on this.
+
+5.df.to_numpy() - This coverts the data and represents it in the form of a 2d numpy array.
+
+Example output:
+[['Kenya' 'Nairobi' 40.56 11.54 5.0 'KENYA']
+ ['Uganda' 'Kampala' 50.79 18.39 6.0 'UGANDA']
+ ['Tanzania' 'Da-el-Salaam' 70.46 7.9 8.0 'TANZANIA']
+ ['Zimbambwe' 'Harare' 44.39 5.78 9.0 'ZIMBAMBWE']
+ ['Malawi' 'Lilongwe' 56.54 3.59 6.0 'MALAWI']]
+
+6. df.columns- This outputs all the column names. Attribute
+
+7. df.index - This outputs the row numbers or the row names.Attribute
+NB:Row labes are stored in df.index not df.rows.
+
+Index objects allows for flexibility in labels.
+
+Dataframes have 3 components, the values ,the column index and the row index.
+You can use the:
+.to_numpy()
+.columns
+.index
+To find the values, column names and row names or values respectively.
+
+
+"""
