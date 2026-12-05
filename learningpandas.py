@@ -97,3 +97,14 @@ print(dataTable["Population"].value_counts().idxmax())
 
 print(dataTable.describe())
 print(dataTable.to_numpy())
+
+def pct30(column):
+    return column.quantile(0.3)
+def pct40(column):
+    return column.quantile(0.4)
+
+print(dataTable['Population'].agg([pct30,pct40]))
+
+print(dataTable["Population"].cumsum())
+
+print(dataTable["Population"].agg([pct30,"median"]))

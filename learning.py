@@ -1988,7 +1988,7 @@ dataTable.sort_values("population") - This orders the values in ascensing order.
 
 9.dataTable.sort_values("population" , ascending=False) - this arranges the values in descending order.
 
-10.dataTable.sort_values(["population","Area"]) - This is the suntax when you are sorting using two columns. It sorts by the first column first and then the second one.
+10.dataTable.sort_values(["population","Area"]) - This is the syntax when you are sorting using two columns. It sorts by the first column first and then the second one.
 Donot forget the square brackets for more than one column.
 
 11.dataTable.sort_values(["population","Area"], ascending = [True ,False]) -  You pass the square brackets in the ascending argument to specify which order each column is sorted in.
@@ -2006,7 +2006,7 @@ The above can also work.
 #Subsetting rows
 14. df["population"] > 50 - This creates a boolean, meaning a true or false for every row.
 
-15. df[df["population"] > 50] - You can then use that logica condition as the arument to subset the dataframe.
+15. df[df["population"] > 50] - You can then use that logical condition as the arument to subset the dataframe.
 This returns only the rows that returned a true value.
 You can still opt to store the condition in a variable and use the variable in subsetting instead.
 
@@ -2037,7 +2037,7 @@ colors = ["brown", "black", "tan"]
 condition = dogs["color"].isin(colors)
 dogs[condition]
 
-homelessness[homelessness["state"].isin(canu)] - Ensure you use it as the argument when subsetting you dataframe otherwise it will return a boolean series.
+homelessness[homelessness["state"].isin(canu)] - Ensure you use it as the argument when subsetting your dataframe otherwise it will return a boolean series.
 
 By combining .sort_values() with .head(), you can answer questions in the form, "What are the top cases where…?".
 Example:
@@ -2046,5 +2046,108 @@ print(state_fam.head())
 
 create a variable for the dataframe that has already been subsetted and then use .head to print out the first few rows.
 
+# Creating a new column from an existing column.
+This may be called, mutating a Dataframe, Feature engineering or transforming a dataframe.
 
+syntax:
+dogs["height_m"] = dogs ["height_cm] / 100
+The lhs contains the name of the new column while the rhs contains the calculation.
+
+The beauty of using pandas is using it to manipulate data and come up with results.
+eg getting the skinny tall dogs.
+
+skinny = dogs[dogs["bmi]< 100]
+tall = skinny.sort_values("height_cm" ascending= False) - This sorts the dogs in descending order starting with the tallest.
+print(tall.head())
+"""
+#CHAPTER 2:
+"""
+#AGGREGATING DATA
+#SUMMARY STATISTICS.
+Numbers that summarize and tell you about your dataset.
+This is used when you want to find the information purtaining specific coumns in th dataset.
+Syntas.
+df["column whose values we want to use"].function()
+eg. 
+1. .mean()
+2. .mediun()
+3. .max()
+4. .min()
+6. .sum()
+7. .std()
+8. .var()
+9. .quatile()
+
+eg. Finding the oldest dog 
+df["date_of_birth"].min()
+
+2. Finding the oldest
+df["date_of_birth"].max()
+
+10. .agg() aggregate method is used to allow you to carry out custom summary statistics.
+
+Here we have a function that is used to calculate the 30th percentile of a piece of data in a paticular column.
+
+def pct30(column):
+    return column.quantile(0.3)
+
+it is quantile not quatile.
+To use it we pass.
+df["weight"].agg(pct30) 
+
+It can be used on more than one column as well.
+eg: df[["weight","height"]].agg(pct30)
+This find the 3oth percentile of the first column and the second column and outputs both of them.
+
+output:
+Population    45.670
+Area           6.204
+dtype: float64
+
+We can also pass in multiple functions or a list of functions in the agg method. For example.
+
+def pct30(column):
+    return column.quantile(0.3)
+
+def pct40(column):
+    return column.quantile(0.4)
+
+df["weight"].agg([pct30,pct40]) 
+
+Output:
+pct30    45.67
+pct40    48.23
+Name: Population, dt
+
+You can also pass in a different function inside the aggregate function that you have not defined.
+eg:
+df["weight"].agg([pct30,"median"]) 
+Output:
+pct30     45.67
+median    50.79
+Name: Population, dtype: float64
+
+The .agg() method makes it easy to compute multiple statistics on multiple columns, all in just one line of code.
+
+#Calculating Cummuative Statistics.
+This means adding each value together with all its previous values.
+
+1. .cumsum() method adds up the values one by one where each value is the sum of all its previous values.
+
+eg. dataTable["population].cumsum()
+
+Output:
+KE     40.56
+UG     91.35
+TZ    161.81
+ZM    206.20
+ML    262.74
+Name: Population, dtype: float64
+
+Other methods for cummulative statistics.
+.cummax() - cummulative maximum
+.cummin() - cummulative minimum
+.cumprod() - cummulaticve product.
+
+All cumulative methods return an entire column of a dataframe rather than a single number.
 """
